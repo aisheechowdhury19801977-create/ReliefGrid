@@ -90,7 +90,7 @@ npm test
 ## Suggested judge demonstration (2–3 minutes)
 
 1. Open the dashboard and load the sample incident.
-2. Submit the sample flood scenario: 40 people affected, 40 food packets, 50 water packs, and 10 first-aid kits.
+2. Submit the sample flood scenario for Durgapur, West Bengal: 40 people affected, 40 food packets, 50 water packs, and 10 first-aid kits.
 3. Walk through the five agent outputs. Point out that the demo inventory contains only 8 first-aid kits, so the proposal should expose the shortage rather than silently claim the request is fulfilled.
 4. Run the simulated inventory-timeout option to demonstrate retry handling.
 5. Show the safety result and the pending human-review step. Approve or reject the demo proposal and explain that this records a review decision only; it does not dispatch anything.
