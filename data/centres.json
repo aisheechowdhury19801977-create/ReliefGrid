@@ -1,4 +1,28 @@
 [
-  { "name": "Village Relief School", "location": "Village A", "capacity": 100 },
-  { "name": "Community Hall", "location": "Village B", "capacity": 60 }
+  {
+    "id": "RC001",
+    "name": "Village Relief School",
+    "location": "Durgapur",
+    "capacity": 120,
+    "occupied": 35,
+    "latitude": 23.5204,
+    "longitude": 87.3119,
+    "available": true,
+    "verificationStatus": "SIMULATED",
+    "hazardStatus": "SIMULATED_SAFE",
+    "safeFor": ["Flood", "Cyclone"]
+  },
+  {
+    "id": "RC002",
+    "name": "Community Hall",
+    "location": "Durgapur",
+    "capacity": 90,
+    "occupied": 20,
+    "latitude": 23.5400,
+    "longitude": 87.3300,
+    "available": true,
+    "verificationStatus": "SIMULATED",
+    "hazardStatus": "SIMULATED_SAFE",
+    "safeFor": ["Flood", "Fire"]
+  }
 ]
