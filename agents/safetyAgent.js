@@ -6,7 +6,7 @@ function safetyAgent(incident, assessment, resources, logistics) {
   if (!logistics.volunteer) flags.push("No available demo volunteer was found.");
   if (incident.peopleAffected <= 0) flags.push("Affected population must be positive.");
   return {
-    status: resources.status !== "READY" ? "NEEDS_HUMAN_REVIEW" : "AWAITING_HUMAN_APPROVAL",
+    status: resources.status !== "READY" || !logistics.reliefCentre ? "NEEDS_HUMAN_REVIEW" : "AWAITING_HUMAN_APPROVAL",
     flags,
     safeToPropose: resources.status === "READY" && Boolean(logistics.reliefCentre),
     summary: `${assessment.priority} priority ${incident.disasterType.toLowerCase()} report for ${incident.peopleAffected} people at ${incident.location}. ${resources.shortages?.length || 0} supply categories have shortages.`,
