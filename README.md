@@ -62,3 +62,13 @@ Local JSON files (data/)
 - Data is local JSON, not a production database.
 - No authentication, live maps, real-time feeds, or real dispatch.
 - For production use, add access control, audit trails, validated live data, resilient storage, security review, and qualified human operators.
+
+## Reliability improvements (v1.1)
+- Server-side validation for disaster type, location, population, notes, and supply quantities.
+- Atomic JSON file replacement and serialized incident/approval writes to reduce file corruption and double-review races.
+- Human approval is blocked when safety checks do not clear the proposal.
+- Append-only local audit events are written to `data/audit.log` (ignored by Git because it may contain operational details).
+- Approval buttons disable while a review request is being saved.
+- Automated tests cover intake, priority, stock shortages, retry behavior, safety gating, logistics blocking, and input validation.
+
+Run checks with `npm test`. These improvements are still prototype-level: JSON files are not a multi-server database, and the demo has no user authentication or production-grade access controls.
