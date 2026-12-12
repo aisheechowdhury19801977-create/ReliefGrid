@@ -4,9 +4,11 @@ async function resourceAgent(incident, inventory, options = {}) {
     attempts++;
     try {
       if (options.simulateFailure && attempts === 1) throw new Error("Simulated inventory read timeout");
-      if (!inventory || typeof inventory !== "object") throw new Error("Inventory unavailable");
+      if (!inventory || typeof inventory !== "object" || Array.isArray(inventory)) throw new Error("Inventory unavailable");
       const items = Object.entries(incident.supplies).map(([item, needed]) => {
-        const available = Math.max(0, Number(inventory[item]) || 0);
+        const rawAvailable = inventory[item];
+        if (!Number.isFinite(rawAvailable) || rawAvailable < 0) throw new Error(`Inventory value for ${item} is invalid`);
+        const available = rawAvailable;
         return { item, needed, available, allocated: Math.min(needed, available), shortage: Math.max(0, needed - available) };
       });
       return { status: "READY", attempts, items, shortages: items.filter(x => x.shortage > 0), inventoryNote: "Stock figures are fictional demo data." };
