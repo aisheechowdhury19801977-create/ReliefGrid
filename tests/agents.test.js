@@ -14,8 +14,13 @@ const report = {
 };
 const demoData = {
   inventory: { foodPackets: 50, waterPacks: 60, firstAidKits: 8 },
-  centres: [{ name: "Test Centre", location: "Village A", capacity: 100 }],
-  volunteers: [{ name: "Test Team", role: "Supply support", available: true }]
+  centres: [{
+    name: "Test Centre", location: "Village A", capacity: 100, occupied: 0,
+    latitude: 23.5204, longitude: 87.3119, available: true,
+    safeFor: ["Flood"], hazardStatus: "SIMULATED_SAFE"
+  }],
+  volunteers: [{ name: "Test Team", role: "Supply support", available: true }],
+  geocodeLocation: async () => ({ latitude: 23.5204, longitude: 87.3119 })
 };
 
 test("intake agent creates a normalized incident", () => {
@@ -49,6 +54,7 @@ test("workflow requires human approval and safety review", async () => {
   assert.equal(result.agents.length, 5);
   assert.equal(result.approvalRequired, true);
   assert.equal(result.approval, "PENDING");
+  assert.equal(result.safety.status, "AWAITING_HUMAN_APPROVAL");
   assert.equal(result.safety.safeToPropose, true);
 });
 
