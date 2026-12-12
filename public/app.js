@@ -58,11 +58,18 @@ $("incidentForm").addEventListener("submit", async (event) => {
 });
 async function review(decision) {
   if (!currentIncidentId) return;
-  const response = await fetch("/api/approval",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:currentIncidentId,decision})});
-  const result = await response.json();
-  if (!response.ok) { $("formMessage").textContent = result.error; return; }
-  $("approvalBox").innerHTML = `<strong>${result.approval === "APPROVED" ? "✓ Proposal approved by human reviewer" : "Proposal rejected"}</strong><p>${result.message}</p>`;
-  $("priorityBadge").textContent = result.approval;
+  const buttons = [$("approveBtn"), $("rejectBtn")];
+  buttons.forEach(button => button.disabled = true);
+  try {
+    const response = await fetch("/api/approval",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:currentIncidentId,decision})});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not save review.");
+    $("approvalBox").innerHTML = `<strong>${result.approval === "APPROVED" ? "✓ Proposal approved by human reviewer" : "Proposal rejected"}</strong><p>${result.message}</p>`;
+    $("priorityBadge").textContent = result.approval;
+  } catch(error) {
+    $("formMessage").textContent = error.message;
+    buttons.forEach(button => button.disabled = false);
+  }
 }
 $("approveBtn").addEventListener("click",()=>review("APPROVED"));
 $("rejectBtn").addEventListener("click",()=>review("REJECTED"));
