@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReliefGrid | Disaster coordination demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">Relief<span>Grid</span></a><span class="demo-tag">SIMULATION MODE</span></header>
+<main class="shell">
+  <section class="hero"><div><p class="eyebrow">DISASTER RELIEF COORDINATION</p><h1>One report.<br><em>Five agents.</em> One clear response.</h1><p class="sub">A human-supervised prototype that turns a disaster report into a transparent relief proposal.</p></div><div class="hero-mark">RG<span>+</span></div></section>
+  <div class="notice">Demo only · Uses fictional data · Does not contact emergency services or dispatch real resources.</div>
+  <section class="layout">
+    <div class="panel form-panel">
+      <div class="section-head"><div><p class="eyebrow">01 / INTAKE</p><h2>New incident report</h2></div><button class="text-btn" id="sampleBtn" type="button">Load sample ↗</button></div>
+      <form id="incidentForm">
+        <label>Location<input name="location" required placeholder="e.g. Village A"></label>
+        <div class="two"><label>Disaster type<select name="disasterType"><option>Flood</option><option>Fire</option><option>Earthquake</option><option>Cyclone</option><option>Other</option></select></label><label>People affected<input name="peopleAffected" type="number" min="1" value="40" required></label></div>
+        <p class="field-title">SUPPLY REQUIREMENTS</p>
+        <div class="three">
+          <label>Food packets<input name="foodPackets" type="number" min="0" value="40"></label>
+          <label>Water packs<input name="waterPacks" type="number" min="0" value="50"></label>
+          <label>First-aid kits<input name="firstAidKits" type="number" min="0" value="10"></label>
+        </div>
+        <label>Additional notes <span class="optional">optional</span><textarea name="notes" rows="2" placeholder="Any relevant details..."></textarea></label>
+        <label class="check"><input type="checkbox" name="simulateFailure" id="simulateFailure"> Simulate inventory timeout (tests retry)</label>
+        <button class="primary" id="submitBtn" type="submit">Run five-agent coordination <span>→</span></button>
+      </form>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </div>
+    <div class="panel agent-panel">
+      <div class="section-head"><div><p class="eyebrow">02 / ORCHESTRATION</p><h2>Agent network</h2></div><span class="live-dot">● READY</span></div>
+      <div class="agent-list" id="agentList">
+        <div class="agent"><b>01</b><div><strong>Emergency Intake</strong><small>Structures the incoming report</small></div><span>WAITING</span></div>
+        <div class="agent"><b>02</b><div><strong>Disaster Assessment</strong><small>Evaluates urgency and impact</small></div><span>WAITING</span></div>
+        <div class="agent"><b>03</b><div><strong>Resource Allocation</strong><small>Checks stock and shortages</small></div><span>WAITING</span></div>
+        <div class="agent"><b>04</b><div><strong>Logistics Coordination</strong><small>Suggests centre and volunteer</small></div><span>WAITING</span></div>
+        <div class="agent"><b>05</b><div><strong>Safety & Reporting</strong><small>Flags risks; prepares summary</small></div><span>WAITING</span></div>
+      </div>
+      <div class="inventory-mini"><p class="eyebrow">DEMO INVENTORY</p><div><span>Food packets</span><b>50</b></div><div><span>Water packs</span><b>60</b></div><div><span>First-aid kits</span><b>8</b></div></div>
+    </div>
+  </section>
+  <section class="panel results hidden" id="results">
+    <div class="section-head"><div><p class="eyebrow">03 / COORDINATION OUTPUT</p><h2>Relief proposal</h2></div><span class="pending" id="priorityBadge">PENDING</span></div>
+    <div class="summary" id="summary"></div>
+    <div class="result-grid"><div><h3>Supply matching</h3><div id="supplyTable"></div></div><div><h3>Logistics suggestion</h3><div id="logistics"></div></div></div>
+    <div class="flags" id="flags"></div>
+    <div class="approval" id="approvalBox"><div><strong>Human review required</strong><p>Approve or reject this simulated proposal. Approval does not trigger a real dispatch.</p></div><div class="actions"><button class="approve" id="approveBtn">Approve proposal</button><button class="reject" id="rejectBtn">Reject</button></div></div>
+    <p class="disclaimer" id="disclaimer"></p>
+  </section>
+  <footer>RELIEFGRID · CODE RELAY 5.0 · PROTOTYPE V1.0</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
