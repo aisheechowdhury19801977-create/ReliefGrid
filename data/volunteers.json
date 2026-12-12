@@ -1,4 +1,12 @@
 [
-  { "name": "Volunteer Team Alpha", "role": "Supply coordination", "available": true },
-  { "name": "Volunteer Team Beta", "role": "Relief centre support", "available": false }
+  {
+    "name": "Volunteer Team Alpha",
+    "role": "Supply coordination",
+    "available": true
+  },
+  {
+    "name": "Volunteer Team Beta",
+    "role": "Relief centre support",
+    "available": false
+  }
 ]
