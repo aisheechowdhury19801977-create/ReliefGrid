@@ -106,7 +106,7 @@ npm test
 
 ## Current limitations and next steps
 
-This is a prototype, not a deployable emergency-response system. It uses fictional/local demo data and JSON-file persistence. It has no user authentication, production database, verified live resource feeds, guaranteed geospatial accuracy, or real dispatch integration. JSON files are not suitable for multi-instance production hosting or concurrent operational workloads.
+This is a prototype, not a deployable emergency-response system. It uses fictional/local demo data and JSON-file persistence. It has no user authentication, production database, verified live resource feeds, guaranteed geospatial accuracy, or real dispatch integration. JSON files are not suitable for multi-instance production hosting or concurrent operational workloads. Hospital integration is also not implemented at this stage: ReliefGrid does not connect to real hospitals, verify live bed or medical-staff availability, send hospital alerts or referrals, or place calls. Any hospital-related workflow should be treated as future scope, not an active feature.
 
 A production-oriented next phase would require verified data partnerships, secure role-based access, a durable database, resilient infrastructure, privacy and security reviews, accessibility and multilingual testing, operational monitoring, and formal oversight by qualified emergency-response organizations.
 
