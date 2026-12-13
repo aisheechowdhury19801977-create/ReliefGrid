@@ -118,3 +118,18 @@ A production-oriented next phase would require verified data partnerships, secur
 
 ---
 Built as a hackathon prototype. Feedback and suggestions are welcome.
+
+## 🎥 Project Demonstration Video
+
+Watch our ReliefGrid prototype in action!
+
+[![Watch ReliefGrid Demo](https://img.youtube.com/vi/pGkYk6aj8cA/maxresdefault.jpg)](https://www.youtube.com/watch?v=pGkYk6aj8cA)
+
+▶️ [Watch the Full Demo on YouTube](https://youtu.be/pGkYk6aj8cA)
+
+The demonstration showcases our five-agent AI workflow, multilingual incident reporting, resource allocation, interactive mapping, logistics coordination, and human-supervised approval.
+
+**Team:** 4HACKS  
+**Hackathon:** Code Relay 5.0
+
+*ReliefGrid is a simulation-based prototype and does not dispatch real emergency resources.*
